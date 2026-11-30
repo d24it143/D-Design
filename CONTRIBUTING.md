@@ -13,7 +13,7 @@ Thanks for helping. Bug reports, design feedback, new visual languages, fixes an
 You need Python 3.13 with [uv](https://docs.astral.sh/uv/), Node 22+ with pnpm, and an [OpenRouter](https://openrouter.ai/keys) key for live runs. The tests need no key.
 
 ```bash
-git clone https://github.com/KirtanUgreja/d-design.git && cd d-design
+git clone https://github.com/d24it143/D-Design.git && cd D-Design
 ./scripts/setup.sh          # git hooks, Python deps, Chromium
 cp .env.example .env        # add OPENROUTER_API_KEY; MODEL is optional
 ./scripts/dev.sh            # api + worker + web on http://localhost:3000

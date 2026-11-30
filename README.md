@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-111?style=flat-square" alt="MIT license"></a>
-  <a href="https://github.com/KirtanUgreja/d-design/actions/workflows/gate.yml"><img src="https://img.shields.io/github/actions/workflow/status/KirtanUgreja/d-design/gate.yml?branch=main&style=flat-square&label=gate" alt="gate"></a>
+  <a href="https://github.com/d24it143/D-Design/actions/workflows/gate.yml"><img src="https://img.shields.io/github/actions/workflow/status/d24it143/D-Design/gate.yml?branch=main&style=flat-square&label=gate" alt="gate"></a>
   <img src="https://img.shields.io/badge/python-3.13-111?style=flat-square" alt="Python 3.13">
   <img src="https://img.shields.io/badge/next.js-16-111?style=flat-square" alt="Next.js 16">
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-111?style=flat-square" alt="PRs welcome"></a>
@@ -53,7 +53,7 @@
 You need a [Railway](https://railway.com) account and an [OpenRouter](https://openrouter.ai/keys) key.
 
 ```bash
-git clone https://github.com/KirtanUgreja/d-design.git && cd d-design
+git clone https://github.com/d24it143/D-Design.git && cd D-Design
 railway login
 ./scripts/deploy-railway.sh
 ```
