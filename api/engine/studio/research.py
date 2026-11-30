@@ -19,7 +19,6 @@ trigger an action, and nothing it writes skips the checks below.
 
 from __future__ import annotations
 
-import asyncio
 import json
 import re
 from collections.abc import Awaitable
@@ -34,8 +33,8 @@ from engine.models import Brief, Citation, Fact
 from lib.result import Err, Result, err, ok
 
 PROMPT_VERSION = "research.v5"  # v5: a product file and market evidence, in parallel
-MAX_RESULTS = 30
-MAX_TOKENS = 12000
+MAX_RESULTS = 10
+MAX_TOKENS = 1500
 OLD_AFTER_YEARS = 3
 # Statistics farms: pages that aggregate numbers from elsewhere, often
 # AI-written. Excluded from the search and refused again in verify().
@@ -305,7 +304,8 @@ async def research(
             tools=[_tool()],
         )
 
-    got_product, got_market = await asyncio.gather(call(PRODUCT, product), call(SYSTEM, market))
+    got_product = await call(PRODUCT, product)
+    got_market = await call(SYSTEM, market)
     if isinstance(got_market, Err) and isinstance(got_product, Err):
         return got_market
     about: list[Fact] = []

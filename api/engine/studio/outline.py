@@ -517,7 +517,7 @@ async def write(
         user=_user_prompt(brief, facts, screens, change, current),
         model=model,
         prompt_version=PROMPT_VERSION,
-        max_tokens=16000,  # reasoning comes out of it too; only what is written is billed
+        max_tokens=3000,  # safe under low OpenRouter key limits
     )
     if isinstance(result, Err):
         return result
@@ -548,7 +548,7 @@ async def write(
             ),
             model=model,
             prompt_version=PROMPT_VERSION,
-            max_tokens=6000,
+            max_tokens=2500,
         )
         if not isinstance(fix, Err):
             _apply(story, fix.value.fixes)

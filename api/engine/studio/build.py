@@ -398,7 +398,13 @@ async def build(
     # its call warms the prompt cache every other slide then reads.
     if plans:
         await make(0, plans[0])
-    await asyncio.gather(*(make(i, p) for i, p in enumerate(plans) if i > 0))
+    sem = asyncio.Semaphore(1)
+
+    async def _make(i: int, p: SlidePlan) -> None:
+        async with sem:
+            await make(i, p)
+
+    await asyncio.gather(*(_make(i, p) for i, p in enumerate(plans) if i > 0))
     emit("stage", name="compose", state="done")
 
     # Layer 5: the deck review sees every slide at once and sends back at most

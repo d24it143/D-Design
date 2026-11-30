@@ -87,7 +87,7 @@ async def review(
         model=model,
         prefix=prefix,
         prompt_version=PROMPT_VERSION,
-        max_tokens=6000,
+        max_tokens=2500,
         images=(sheet(shots),),
     )
     if isinstance(got, Err):

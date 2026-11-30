@@ -518,7 +518,7 @@ class Seam:
                     break
                 last = f"HTTP {response.status_code}"
             if retry < MAX_TRANSPORT_RETRIES:
-                await self.sleep(2.0 * (retry + 1))
+                await self.sleep(2.5 * (retry + 1))
         if response is not None:
             entry.http_status = response.status_code
             entry.error_code = _gateway_error(response)

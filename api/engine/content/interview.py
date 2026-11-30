@@ -74,7 +74,7 @@ async def questions(seam: Seam, brief: Brief, *, model: str) -> Result[list[Ques
         ),
         model=model,
         prompt_version=PROMPT_VERSION,
-        max_tokens=6000,  # reasoning comes out of it too
+        max_tokens=2500,
     )
     if isinstance(result, Err):
         return result

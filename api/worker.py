@@ -419,8 +419,14 @@ async def _ask_deck(
         html = pictures.fill(made.value.html, picture) if picture else made.value.html
         return plan.id, Kept(Composed(html, made.value.css), "edited")
 
+    sem = asyncio.Semaphore(1)
+
+    async def _one(p: SlidePlan) -> tuple[str, Kept] | None:
+        async with sem:
+            return await one(p)
+
     proposals = {
-        sid: k for got in await asyncio.gather(*(one(p) for p in plans)) if got for sid, k in [got]
+        sid: k for got in await asyncio.gather(*(_one(p) for p in plans)) if got for sid, k in [got]
     }
     slides_dir = store.slides_dir(deck.id)
     checked = await pipeline.remeasure(
